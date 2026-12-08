@@ -86,3 +86,18 @@
 **Architektur:** [application-recommendation-interface.md](architecture/application-recommendation-interface.md). **Versuchsplan:** [application-hints-evaluation.md](experiments/application-hints-evaluation.md).
 
 Der bisherige P0–P3-Backlog für Linux-Tiering bleibt als **technische Grundlage und Vergleichsbasis** bestehen, nicht als alleiniger Projektfokus.
+
+
+## Deep Research vom 08.12.2026 — konkrete Folgeschritte
+
+- [x] Breite Literatur-/Linux-API-Recherche zu Application Recommendations, eBPF und Linux-Erweiterungsgrenzen; [Bericht](research/deep-research-application-recommendations-2026-12-08.md)
+- [x] Repository-Synthese, [Capability-Matrix](research/stock-linux-capability-matrix.md), [API-v0-Entwurf](architecture/minimum-recommendation-abi.md), [PoC-Versuchsplan](experiments/stock-ubuntu-recommendation-poc.md)
+- [ ] Stock-Ubuntu Feature-Probe auf der konkreten Test-VM durchführen; Kernel-Konfiguration und Privilegien dokumentieren
+- [ ] Memcached + memtier_benchmark: reproduzierbare A0-Stock-Baseline mit p99-/Throughput-SLO erheben
+- [ ] Observe-only eBPF/uprobes auf dem exakten Memcached-Build testen, CPU-Overhead messen
+- [ ] Userspace-Controller mit begrenzter cgroup-/`process_madvise`-Aktuation und Rollback prototypisieren
+- [ ] Externe semantische Adapter gegen freiwillige native Hint-API (identische App/Workloads) vergleichen
+- [ ] Minimales ABI-Schema und Sicherheit/Region-Lifecycle vor Implementation finalisieren
+- [ ] Nur bei gemessenem Bedarf: Arena-/Runtime-Integration und kleine Kernel-Priority-ABI erforschen
+
+**Nicht erledigt:** Implementierung oder reale Performance-Verifikation. Alle Publikations-Ergebnisse als Aussagen der Autoren kennzeichnen.
