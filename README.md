@@ -82,3 +82,18 @@ Die zweite, auf semantische Application-Hints und **Standard-Linux-/eBPF-Add-on-
 - [Literatur- und OSS-Matrix](sources/application-aware-literature-matrix.csv) — Quellen-/Projekt-Links als CSV
 
 **Forschungsfazit:** Für einen ersten PoC reichen voraussichtlich reguläre Linux-APIs: PSI, cgroup v2, DAMON, eBPF/uprobes und `process_madvise()`. Eine langfristige **persistente, advisory per-region Reclaim-/Residency-Priority** ist die wichtigste identifizierte Lücke, aber Kerneländerungen sollen erst auf Basis konkreter Benchmarks entworfen werden. **Noch kein PoC implementiert oder ausgeführt.**
+
+
+---
+
+## Deep Research III: Externally Instrumented Recommendation Tiering (08.12.2026)
+
+**Aktueller Architekturstand (präzisiert die obige API-first-Formulierung):** Die Recommendation-API ist ein **gemeinsames semantisches ABI** zwischen Informationsquellen und Controller, **keine Pflicht zur Codeänderung der Zielanwendung**. Zusätzlich zu nativen Hints können externe, von der Community gepflegte **semantische Kataloge** auf unveränderte Linux-Binaries gebunden werden. `eBPF/uprobes/USDT` beobachten Allocation- und Lifecycle-Events; ein Runtime-Adapter wandelt diese in Soft-Hints um. Die Engine kombiniert sie mit DAMON, PSI, Refaults und Workload-SLOs. Das LLM unterstützt nur **offline** beim Erstellen/Prüfen eines Katalogs.
+
+- [**Deep Research III: Extern instrumentierte Empfehlungen**](research/deep-research-externally-instrumented-2026-12-08.md) — ausführliche redaktionelle Ergebnisübernahme, Quellen, Related Work, Linux-Capability-Matrix, externer Katalog, Sicherheit, Memcached-/PostgreSQL-/RocksDB-PoC und A0–A7-Testplan
+- [**Namens- und Positionierungsüberlegungen**](strategy/project-naming.md) — RAMcommendation, RAMcomm, RAMcom, MemCom, FlexMem, MemPol, RAM-Sem, TieRAM, MemProf sowie Alternativen; **noch keine finale Wahl**
+- [**Open Source, Lizenzierung und Kommerzialisierung**](strategy/open-source-and-commercialization.md) — persönlicher Nutzen, offener Standard, Sponsoring, optionale Lizenzierung, Beitragendenrechte und rechtliche Prüfpunkte; **keine Lizenzentscheidung**
+
+**Neuer Prioritätspfad:** (A2) observe-only externer Adapter → (A3) konservatives Stock-Linux-Tiering gegenüber starker transparenter Baseline → (A4) nur bei Bedarf Allocator-Wrapping/Page-Purity → (A5) native App-Hints als optionale Referenz → (A6) minimaler Kernelpatch erst bei nachgewiesener Aktuatorlücke.
+
+**Unverändert wichtig:** Keine eigenen Benchmarks und keine produktionsreife Implementierung. Vollständige Deep-Research-Originalausgaben und Repository-Synthesen sind getrennte Dokumenttypen. Das Repository hat weiterhin keine ausgewählte Gesamt-Open-Source-Lizenz; die Diskussion in `strategy/` erteilt keine Nutzungsrechte.
