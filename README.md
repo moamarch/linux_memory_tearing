@@ -69,3 +69,16 @@ Nicht den Linux Memory Manager ersetzen: **Kernelmechanik verwenden und nur die 
 - [**Experiment: echter Zusatznutzen von Hints**](experiments/application-hints-evaluation.md)
 
 **Status:** Architekturvision, noch keine implementierte oder etablierte Standardschnittstelle. Der nächste geplante Arbeitsschritt ist eine eigene Deep Research zu genau diesem Application-Aware-/Cooperative-Memory-Tiering-Ansatz.
+
+
+## Deep Research: Application-aware Recommendation Tiering (08.12.2026)
+
+Die zweite, auf semantische Application-Hints und **Standard-Linux-/eBPF-Add-on-Machbarkeit** fokussierte Deep Research ist abgeschlossen und in folgenden Dokumenten strukturiert abgelegt:
+
+- [Forschungsbericht: Recommendation Tiering](research/deep-research-application-recommendations-2026-12-08.md) — Kernbefunde, Neuheit, existierende APIs, eBPF-Grenzen, OSS-Anwendungen, Roadmap, Primärquellen
+- [Stock-Linux-/Ubuntu-Capability-Matrix](research/stock-linux-capability-matrix.md) — Linux-/Ubuntu-Fähigkeiten, Sicherheits-/Rechtefragen, Read-only Feature-Probe
+- [Minimale Recommendation API v0](architecture/minimum-recommendation-abi.md) — Hardware-unabhängige Semantik, Region-Lifecycle, no-op/USDT/IPC, Discard-Verträge
+- [Ubuntu A/B-PoC](experiments/stock-ubuntu-recommendation-poc.md) — Memcached, transparente vs. externe vs. native Hints, isolierte Tests, Metriken und Rollback
+- [Literatur- und OSS-Matrix](sources/application-aware-literature-matrix.csv) — Quellen-/Projekt-Links als CSV
+
+**Forschungsfazit:** Für einen ersten PoC reichen voraussichtlich reguläre Linux-APIs: PSI, cgroup v2, DAMON, eBPF/uprobes und `process_madvise()`. Eine langfristige **persistente, advisory per-region Reclaim-/Residency-Priority** ist die wichtigste identifizierte Lücke, aber Kerneländerungen sollen erst auf Basis konkreter Benchmarks entworfen werden. **Noch kein PoC implementiert oder ausgeführt.**
