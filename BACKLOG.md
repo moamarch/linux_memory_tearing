@@ -57,3 +57,32 @@
 - [ ] SSD-Wear- und Capacity-/TCO-Modell mit echten Schreibvolumina
 
 **Startdokumente:** [Deep-Research-Bericht](research/deep-research-2026-12-08.md), [Baselines](experiments/baseline-matrix.md), [Reproduzierbarkeit](experiments/reproducibility.md), [Papers CSV](sources/papers.csv).
+
+---
+
+# Neuer Primär-Backlog: Offene Application Recommendation API
+
+## A0 – Grundkonzept und Forschung (jetzt Priorität)
+- [ ] Eigene vertiefte Deep Research zu Application-Directed / Cooperative / Semantic Memory Tiering, existierenden APIs, SDKs und App-Integration
+- [ ] Bestehende `madvise`, `process_madvise`, memkind, MADON/DAMOS, App-Hint-Projekte und Runtime-Schnittstellen auf Lücken und Kompatibilität prüfen
+- [ ] Minimales offenes Hint-Modell festlegen: Klasse, Region/Scope, Lebenszyklus, optionale Deadline und Confidence, kein Datenverlustversprechen
+- [ ] No-op-SDK ohne Controller; Versionierung, Capability Negotiation, Sicherheits- und Fairnessregeln
+- [ ] Implementierungsoptionen vergleichen: Bibliothek, Unix Socket, Shared-Memory/Event-Ring; kein synchrones Request-Hotpath-I/O
+
+## A1 – Niederschwellige freiwillige Integration
+- [ ] OSS-Testanwendung mit zentralen Cache-/Allocator- oder Plugin-Hooks auswählen
+- [ ] Add-on/Plugin/Wrapper für geeignete Anwendungen erforschen; Grenzen bei Closed-Source-Binaries dokumentieren
+- [ ] Entwickler-API mit wenigen Region-Register/Update/Unregister-Aufrufen prototypisieren
+- [ ] Einmalige LLM-Analyse als **optionalen** Instrumentierungsassistenten testen; Review, Profiling und Tests verpflichtend
+- [ ] Memory-Arenen als tieferen Integrationsweg für Hotness Fragmentation untersuchen
+
+## A2 – Wissenschaftlicher Mehrwert und Adoption
+- [ ] Fairer Vergleich unveränderte App vs. grobe Hints vs. Add-on vs. native Hints vs. LLM-Patch vs. Arenen
+- [ ] SLA-konforme DRAM-Einsparung **und Integrationsaufwand/Runtime-Overhead** gemeinsam messen
+- [ ] Controller bei fehlenden, fehlerhaften oder manipulierten Hints und ausgefallenem SDK robust halten
+- [ ] README-Beispiele / SDK-Referenz / klare offene Lizenz und minimale Abhängigkeiten entwickeln
+- [ ] Host-RAM-Freigabe erst als separate Konsolidierungsstufe nachweisen
+
+**Architektur:** [application-recommendation-interface.md](architecture/application-recommendation-interface.md). **Versuchsplan:** [application-hints-evaluation.md](experiments/application-hints-evaluation.md).
+
+Der bisherige P0–P3-Backlog für Linux-Tiering bleibt als **technische Grundlage und Vergleichsbasis** bestehen, nicht als alleiniger Projektfokus.
