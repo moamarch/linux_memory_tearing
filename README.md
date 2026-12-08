@@ -53,3 +53,19 @@ Die ursprüngliche Seed-Sammlung wurde durch eine breite systematische Recherche
 Nicht den Linux Memory Manager ersetzen: **Kernelmechanik verwenden und nur die Policy intelligent steuern.** Die Zielfunktion ist maximale *tatsächlich nutzbare* DRAM-Einsparung **bei eingehaltenem Anwendungss-SLO**, CPU-/SSD-Write-Budget und kontrolliertem Host-RAM-Verbrauch. Zuerst muss unser Agent gegen **DAMON_RECLAIM mit nativer PSI-Autotune** und andere starke Baselines bestehen.
 
 **Status:** Literaturrecherche und Versuchsdesign. Kein eigener Software-Agent, keine Messresultate, kein Deployment auf Produktionssystemen.
+
+---
+
+## Neue Hauptausrichtung: offene Application Recommendation API (08.12.2026)
+
+**Primärer Entwicklungs- und Forschungsfokus:** Eine **freiwillige, offene und schlanke Empfehlungsschnittstelle** erlaubt Anwendungen, semantische Speicher-Hints zu registrieren und bei Zustandswechseln zu aktualisieren. Der normale Speicherpfad (malloc/mmap, Linux Paging/Reclaim) bleibt unverändert. Unser Tiering Controller interpretiert die **optionalen Empfehlungen** zusammen mit PSI, DAMON, Refaults und Anwendungss-SLO. **Ohne Controller oder ohne App-Integration muss die Anwendung normal laufen.**
+
+**Integration nach Wahl:** kein Eingriff (transparent), Add-on/Plugin, Framework-/Allocator-Wrapper, wenige manuelle API-Aufrufe, einmalig LLM-gestützte Codeanalyse mit reviewed Instrumentierung oder spezialisierte Hot/Cold-Memory-Arenen. **Kein LLM zur Laufzeit.** Die API soll unabhängig von Integrationsart und Speicherhardware sein.
+
+**Diese Arbeit hat ab sofort höhere Priorität als die Entwicklung immer raffinierterer rein transparent arbeitender Kernel-Heuristiken.** Die bisherige Linux-Tiering-Forschung bleibt wichtig als Execution Layer und wissenschaftlich starke Vergleichsbasis.
+
+- [**Konzept / API / Integrationswege**](architecture/application-recommendation-interface.md)
+- [**Forschungsrichtung und offene Fragen**](research/application-aware-direction.md)
+- [**Experiment: echter Zusatznutzen von Hints**](experiments/application-hints-evaluation.md)
+
+**Status:** Architekturvision, noch keine implementierte oder etablierte Standardschnittstelle. Der nächste geplante Arbeitsschritt ist eine eigene Deep Research zu genau diesem Application-Aware-/Cooperative-Memory-Tiering-Ansatz.
