@@ -1,0 +1,24 @@
+name,year,category,app_semantics,stock_linux,primary_url,code_url,implication
+madvise and process_madvise,2021,Linux API,explicit advice,yes,https://man7.org/linux/man-pages/man2/process_madvise.2.html,,remote page-advice with permissions; no persistent region priority
+posix_fadvise,2003,POSIX API,application access pattern,yes,https://www.man7.org/linux/man-pages/man2/posix_fadvise.2.html,,file cache advice is different from anonymous memory
+Compiler-Directed I/O Prefetch and Release,1996,OSDI research,explicit prefetch/release,no,https://static.usenix.org/publications/library/proceedings/osdi96/full_papers/mowry/index.html,,historical precedent for semantics
+Application-Controlled Physical Memory,2000,OSDI research,application-cooperative,no,https://www.usenix.org/legacy/event/osdi00/full_papers/demkebrown/demkebrown.pdf,,historical precedent for cooperative memory management
+AIFM,2020,OSDI far memory,deep object and pointer integration,not as stock-only,https://www.usenix.org/conference/osdi20/presentation/ruan,https://github.com/AIFM-sys/AIFM,high integration costs relative to minimal hints
+TMO,2022,ASPLOS transparent tiering,no,linux-oriented,https://doi.org/10.1145/3503222.3507731,,strong semantic-free baseline
+Senpai,,OSS memory sizing,no,yes if prerequisites supported,https://github.com/facebookincubator/senpai,https://github.com/facebookincubator/senpai,PSI cgroup v2 baseline
+ExtMem,2024,ATC research,optional application integration,small kernel support,https://www.usenix.org/conference/atc24/presentation/jalalian,https://github.com/SepehrDV2/ExtMem,userspace memory manager extension boundary
+Eden,2025,NSDI far memory,few targeted code hints,special stack,https://www.usenix.org/conference/nsdi25/presentation/yelam,https://github.com/eden-farmem/eden,low code-change hints in reported evaluation
+PageFlex,2025,ATC research,eBPF policy hooks,requires kernel patches,https://www.usenix.org/conference/atc25/presentation/yelam,,does not establish stock BPF MM policy support
+OBASE,2026,OSDI research,hot cold object layout,runtime/compiler changes,https://www.usenix.org/conference/osdi26/presentation/banakar,https://github.com/WiscADSL/obase,page hotness fragmentation and arenas
+M2T,2025,IEEE semantic placement,semantic allocator classes,workload dependent,https://ieeexplore.ieee.org/abstract/document/11168267,,application objects grouped by semantics
+DAMON and DAMOS,,Linux upstream,access behavior only,kernel/config dependent,https://docs.kernel.org/admin-guide/mm/damon/usage.html,https://github.com/damonitor/damo,observability policy and execution backend
+MGLRU,,Linux upstream,no,config dependent,https://docs.kernel.org/admin-guide/mm/multigen_lru.html,,strong kernel reclaim baseline
+jemalloc Arenas,,allocator,application-selected arena,yes,https://jemalloc.net/jemalloc.3.html,,optional hot/cold page-pool separation
+Unified Memory Framework,2026,allocator OSS,application-selected pool,userspace,https://github.com/oneapi-src/unified-memory-framework,https://github.com/oneapi-src/unified-memory-framework,possible arena backend
+memkind and libmemtier,2024,allocator archive,interposer allocation modes,archived,https://github.com/memkind/memkind/blob/master/doc/libmemtier.7.md,https://github.com/memkind/memkind,LD_PRELOAD precedent not preferred dependency
+BPF MM struct_ops RFC,2026,Linux patch proposals,policy programming,merge status unverified,https://prodcs.lwn.net/Articles/1074479/,,potential future limited kernel extension
+Memcached,,real application,slab and LRU classes,yes,https://docs.memcached.org/serverguide/performance/,https://github.com/memcached/memcached,first PoC target
+PostgreSQL,,real application,memory contexts,yes,https://www.postgresql.org/docs/current/pgbench.html,https://github.com/postgres/postgres,second PoC target
+Redis,,real application,allocator metrics and data types,yes,https://redis.io/docs/latest/management/optimization/benchmarks/,https://github.com/redis/redis,allocator and semantic gap case
+RocksDB,,real application,cache memtable index distinctions,yes,https://github.com/facebook/rocksdb/wiki/Memory-usage-in-RocksDB,https://github.com/facebook/rocksdb,allocator-aware case
+memtier_benchmark,,workload generator,not applicable,yes,https://github.com/redis/memtier_benchmark,https://github.com/redis/memtier_benchmark,reproducible Memcached and Redis testing
