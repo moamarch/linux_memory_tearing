@@ -21,6 +21,7 @@ Wie viel physischer DRAM lässt sich bei einem definierten Anwendungs-SLA durch 
 5. Erst danach Host-seitiges VM-Memory-Budgeting erforschen.
 
 ## Dokumente
+- [**Entstehungsgeschichte und Forschungspfad**](history/idea-evolution.md) — von MRAM/CXL über Linux-Tiering und Application-Hints bis zu externen Katalogen; Wendepunkte, verworfene Wege und offene Annahmen
 - [Forschungsarbeiten](research/papers.md)
 - [Open-Source-Projekte](research/projects.md)
 - [Linux-Mechanismen](research/kernel-primitives.md)
