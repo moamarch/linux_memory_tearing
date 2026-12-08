@@ -16,3 +16,22 @@
 
 ## Prüffragen
 Version/Kernelkompatibilität, Wartungszustand, Lizenz, erforderliche Privilegien, Schnittstellen-Stabilität, Ressourcenoverhead und Messbarkeit.
+---
+
+## Neue Open-Source- und Artifact-Kandidaten (08.12.2026)
+
+| Projekt | URL | Status für unseren PoC |
+| --- | --- | --- |
+| OBASE | https://github.com/WiscADSL/obase | P1: Hotness-Fragmentation/Allocator, App-Eingriffe |
+| Chrono | https://github.com/SJTU-DDST/chrono-project | P1 konzeptionell, eigener Kernel-Fork |
+| SOAR/ALTO | https://github.com/MoatLab/SoarAlto | P1: Kritikalitätsmodell, Forschungssystem |
+| HeMem | https://github.com/cuhk-mass/hemem | P2: Hardware-Sampling/Optane |
+| MEMTIS | https://github.com/cosmoss-jigu/memtis | P2: Seitenklassifikation, Kerneländerungen |
+| Eden | https://github.com/eden-farmem/eden | P2: App-Hints, RDMA/Userfaultfd |
+| AIFM | https://github.com/AIFM-sys/AIFM | Kontrast: weniger transparent, App-integrativ |
+| Fastswap | https://github.com/clusterfarmem/fastswap | P3: RDMA-/Legacy-Kernel |
+| HyperAlloc | https://www.sra.uni-hannover.de/Publications/2025/hyperalloc-eurosys25/ | P2: Host/Guest-Forschung |
+
+[Vollständige strukturierte Matrix](../sources/projects.csv) enthält getrennte Felder für Lizenz-/Reife-Prüfstatus, Hardware und Kernelabhängigkeit. **Nicht verifizierte Lizenz oder Wartung ist explizit als unverified / not checked markiert.** Vor Codeübernahme Lizenz und tatsächliches Repository prüfen.
+
+Beachte: Der OBASE-Code ist öffentlich, seine objektbasierte Optimierung setzt aber **nicht** das Ziel der rein transparenten Standard-Linux-Policy ohne Anwendungsänderung um. Seine wesentliche Rolle für uns ist die wissenschaftliche Reclaim-Obergrenze.
