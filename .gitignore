@@ -1,0 +1,15 @@
+# Benchmark outputs and system captures
+results/
+raw-data/
+*.log
+*.tmp
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+*.swp
+secrets/
+private/
