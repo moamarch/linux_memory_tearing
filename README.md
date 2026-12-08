@@ -36,3 +36,20 @@ Innerhalb einer VM ausgelagerte Speicherseiten bedeuten **nicht automatisch**, d
 Öffentliches Forschungsrepo: keine Zugangsdaten, IP-Konfigurationen, persönlichen Daten oder internen Benchmarks einchecken. Speicherdruck-Experimente ausschließlich in isolierten VMs.
 
 Stand: 2026-12-08. Quellen und Resultate sind von eigenen Hypothesen zu trennen.
+---
+
+## Deep Research — 08.12.2026
+
+Die ursprüngliche Seed-Sammlung wurde durch eine breite systematische Recherche erweitert:
+
+- **[Forschungsbericht und Synthese](research/deep-research-2026-12-08.md)**: PageFlex, MDK, OBASE, SOAR/ALTO, Chrono, Leap, MEMTIS, HeMem, TPP, NOMAD, ScaleSwap, HyperAlloc und weitere.
+- **[Wissenschaftliche Quellenmatrix](sources/papers.csv)** (26 Einträge) und **[Open-Source-Projektmatrix](sources/projects.csv)** (13 Einträge); **kein** Wartungs-/Lizenzstatus wird ohne Prüfung als verifiziert behauptet.
+- **[Algorithmenvergleich](research/policy-algorithms.md)** und **[Negative Resultate](research/negative-results.md)**.
+- **[Feedback-Regler](architecture/feedback-loop.md)**, **[Aktuatorauswahl](architecture/actuator-selection.md)** und **[Guest/Host-Koordination](architecture/guest-host-coordination.md)**.
+- **[Starke Benchmark-Baselines](experiments/baseline-matrix.md)**, **[Memory Performance Curves](experiments/memory-performance-curves.md)**, **[Hotness-Fragmentation-Test](experiments/hotness-fragmentation.md)**, **[Prefetch-Test](experiments/prefetch.md)**, **[Host-RAM-Rückgabetest](experiments/host-return.md)** sowie **[Reproduzierbarkeit](experiments/reproducibility.md)**.
+
+### Aktualisierte Leitidee
+
+Nicht den Linux Memory Manager ersetzen: **Kernelmechanik verwenden und nur die Policy intelligent steuern.** Die Zielfunktion ist maximale *tatsächlich nutzbare* DRAM-Einsparung **bei eingehaltenem Anwendungss-SLO**, CPU-/SSD-Write-Budget und kontrolliertem Host-RAM-Verbrauch. Zuerst muss unser Agent gegen **DAMON_RECLAIM mit nativer PSI-Autotune** und andere starke Baselines bestehen.
+
+**Status:** Literaturrecherche und Versuchsdesign. Kein eigener Software-Agent, keine Messresultate, kein Deployment auf Produktionssystemen.
