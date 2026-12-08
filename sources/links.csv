@@ -1,0 +1,12 @@
+category,name,url,priority,notes
+paper,Meta Transparent Memory Offloading,https://doi.org/10.1145/3503222.3507731,high,Published datacenter evidence
+open-source,DAMO,https://github.com/damonitor/damo,high,DAMON tooling
+open-source,Senpai,https://github.com/facebookincubator/senpai,high,PSI-driven reclamation
+open-source,vmtouch,https://github.com/hoytech/vmtouch,medium,File page cache warm and evict
+kernel,DAMON,https://docs.kernel.org/mm/damon/index.html,high,Access monitoring and policies
+kernel,MGLRU,https://docs.kernel.org/mm/multigen_lru.html,high,Reclaim baseline
+kernel,PSI,https://docs.kernel.org/accounting/psi.html,high,Pressure stall information
+kernel,cgroups-v2,https://docs.kernel.org/admin-guide/cgroup-v2.html,high,Memory control and measurements
+kernel,zswap,https://docs.kernel.org/admin-guide/mm/zswap.html,high,Compressed swap cache
+virtualization,QEMU CXL documentation,https://www.qemu.org/docs/master/system/devices/cxl.html,low,Optional advanced simulation
+open-source,Linux,https://github.com/torvalds/linux,high,Kernel development source
