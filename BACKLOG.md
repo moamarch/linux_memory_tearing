@@ -101,3 +101,26 @@ Der bisherige P0–P3-Backlog für Linux-Tiering bleibt als **technische Grundla
 - [ ] Nur bei gemessenem Bedarf: Arena-/Runtime-Integration und kleine Kernel-Priority-ABI erforschen
 
 **Nicht erledigt:** Implementierung oder reale Performance-Verifikation. Alle Publikations-Ergebnisse als Aussagen der Autoren kennzeichnen.
+
+
+---
+
+## Deep Research III: externer Katalog + Projektstrategie (08.12.2026)
+
+- [x] Dritte Deep Research zu extern abgeleiteten Empfehlungen, Related Work, Stock-Ubuntu-Grenzen, object-to-page mapping, Community-Katalogen und Integrationsstufen auswerten: [Bericht](research/deep-research-externally-instrumented-2026-12-08.md)
+- [x] Namensdiskussion und offene Positionierungsfragen dokumentieren: [Naming](strategy/project-naming.md)
+- [x] Drei Projektziele und Lizenz-/Finanzierungsoptionen dokumentieren: [Open Source und Commercialization](strategy/open-source-and-commercialization.md)
+- [ ] **Erste technische Priorität:** synthetische Ground-Truth-Anwendung und Memcached exakten Build (ELF Build-ID/Probe-Offsets) festlegen.
+- [ ] Read-only libbpf/u(ret)probe-Adapter: Allocation-Context, Return-Pointer, Lifecycle, Free, Generation, Eventverlust, bounded Overhead.
+- [ ] Exaktes deklaratives Katalogschema in *semantisches Profil* + *versionsgebundenes Binary Binding* aufteilen.
+- [ ] Sicherheitsmodell für Community-Profile: whitelist Probes/Argumente, keine Nutzdaten, Signatur-/Build-ID-Prüfung, CPU/Event-Budget, Observe-only-Probephase.
+- [ ] Strikte live-attach-Regel: alter Heap ist UNKNOWN; fehlende Events/lifecycle gaps senken Confidence, aktive Aktionen aussetzen.
+- [ ] Page-Aggregation: Critical/Unknown schützen; Page-Purity/Coverage/THP/Pointer-Reuse messen; keine destruktiven Discard-Hints extern ableiten.
+- [ ] A0/A1/A2/A3 vergleichen: **tatsächlich freigesetzter DRAM bei gleichem p99-/Throughput-SLO**, separate Instrumentierungs-/SSD-/CPU-Kosten und VM-Host-Rückgabe.
+- [ ] PostgreSQL-MemoryContexts und RocksDB-Cache-Rollen als unterschiedliche semantische zweite/dritte Anwendungen prüfen.
+- [ ] A4-Wrapping/Arenen erst bei belegter Page-Purity-Lücke; A5 native API als optionale Referenz; A6 Kernel-Erweiterung nur bei klarer Aktuatorlücke.
+- [ ] Repo-/Lizenzstatus, Arbeitgeber-IP-Abgrenzung und Contributor-Regeln **vor Veröffentlichung von Code** klären.
+- [ ] Für RAM-Sem/TieRAM/RAMcom und weitere Namen systematisch GitHub-, Domain-, Package- und Marken-Kollisionen prüfen; **noch keine Umbenennung**.
+- [ ] Die **Originalausgabe** der dritten Deep Research gegebenenfalls getrennt von dieser redaktionellen Repo-Synthese als `.md` archivieren.
+
+**Reihenfolge:** Der frühere Backlog zu App-SDKs bleibt ein möglicher späterer Integrationspfad, **nicht** mehr der notwendige erste Schritt. Der externe, unveränderte-Binary-PoC hat jetzt Vorrang.
