@@ -98,3 +98,19 @@ Die zweite, auf semantische Application-Hints und **Standard-Linux-/eBPF-Add-on-
 **Neuer Prioritätspfad:** (A2) observe-only externer Adapter → (A3) konservatives Stock-Linux-Tiering gegenüber starker transparenter Baseline → (A4) nur bei Bedarf Allocator-Wrapping/Page-Purity → (A5) native App-Hints als optionale Referenz → (A6) minimaler Kernelpatch erst bei nachgewiesener Aktuatorlücke.
 
 **Unverändert wichtig:** Keine eigenen Benchmarks und keine produktionsreife Implementierung. Vollständige Deep-Research-Originalausgaben und Repository-Synthesen sind getrennte Dokumenttypen. Das Repository hat weiterhin keine ausgewählte Gesamt-Open-Source-Lizenz; die Diskussion in `strategy/` erteilt keine Nutzungsrechte.
+
+
+---
+
+## Langfristige Architekturvision: Hardwareunabhängige Memory Semantics Plane (09.12.2026)
+
+**Neuer architektonischer Kern:** Die Recommendation-API liefert **semantische Metadaten** über Wichtigkeit, erwartete Wiederverwendung und Lebenszyklus von Speicherregionen. Eine offene **Producer-/Consumer-Ebene** ermöglicht mehreren unabhängigen Controllern die Nutzung, ohne dass Anwendung, Katalog oder API eine konkrete Speicherhardware auswählen müssen.
+
+- **Producer:** Native SDKs, vorhandene App-/Runtime-Hooks und externe, versionsgebundene Community-Kataloge.
+- **Semantics Plane:** Metadaten-Events für Zustandsänderungen **plus** aktuelle, konsistente State-Registry (Snapshot + Deltas).
+- **Consumer:** Linux-Reclaim, NUMA-/CXL-Platzierung, zswap-/NVMe-Strategien, später ggf. Hypervisor-/weitere Hardware-Backends.
+- **Prinzip:** Keine Datenbewegung durch das Protokoll; **keine per-CPU-Load/Store-Tags**. Ein Consumer entscheidet selbst und validiert Hints anhand realer Telemetrie/SLOs.
+
+**[Architektur: Memory Semantics Plane](architecture/memory-semantics-plane.md)** — begriffliche Kafka-Analogie (nicht Kafka als Abhängigkeit), Events/Registry, V0-Envelope, Hardware-/Backend-Beispiele, Sicherheits- und Lifecycle-Grenzen, vorgeschlagene Roadmap.
+
+**Strategische Einordnung:** Der offene semantische Standard und die Community-Kataloge sind mögliche langfristige Hauptbeiträge; die Linux-Tiering-Engine ist die erste Referenzimplementierung. Mehrere Tiers (DRAM, CXL, NVMe) können profitieren, erfordern aber jeweils eigene Platzierungs-/Migrationstechniken und bei Host/Guest zusätzliche Mapping-Information. **Noch kein Standard und kein technischer Leistungsnachweis.**
