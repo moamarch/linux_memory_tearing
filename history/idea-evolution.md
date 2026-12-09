@@ -209,3 +209,24 @@ Das verhindert eine rückblickende Erfolgsgeschichte, die ursprüngliche Unsiche
 ---
 
 **Provenance:** Narrative, redaktionelle Rekonstruktion aus Diskussionen Anfang November bis 08.12.2026 und bestehenden Repository-Dateien; exakte Wendepunkt-Zeitpunkte sind, wo nicht separat belegt, **nur ungefähr**. Zukünftige Versionen können mit Original-Chat-Exporten und Volltext-Deep-Research-Berichten verifiziert/ergänzt werden. Keine bisherige Idee ist allein durch diese Dokumentation eine belegte wissenschaftliche Neuheit oder ein Patentrechtsanspruch.
+
+
+## 10. 09.12.2026: Semantics Plane statt Bindung an eine Speicherhierarchie
+
+**Rückbezug auf den Anfang:** Die ursprünglichen Ideen mit mehreren Speicher-Hardware-Layern (DRAM, CXL/MRAM, NAND) sind nicht verschwunden. Durch die neue Recommendation-Abstraktion zeigt sich vielmehr: **Dieselben semantischen Hinweise können sowohl einem einfachen DRAM-/NVMe-System als auch einer vielstufigen CPU-adressierbaren Speicherhierarchie helfen** — jeweils mit anderen Backends und Hardwaregrenzen.
+
+**Wesentliche Korrektur:** Nicht die CPU bekommt bei jedem Speicherzugriff ein Recommendation-Label mitgeschickt. Anwendungen oder externe Kataloge registrieren und aktualisieren **regionen-/lebenszyklusbezogene Metadaten**, die geeignete Consumer bei Platzierungs-/Reclaim-Entscheidungen berücksichtigen können. Die CPU/der Kernel verschiebt Daten nicht automatisch aufgrund der Existenz eines Hints.
+
+**Dritter begrifflicher Wendepunkt:** Der Vergleich mit „**Kafka für Speicherbewegungen**“ führte zur präziseren Vorstellung eines **Event-Bus für Memory-Semantics**:
+
+- Änderungsevents für registrierte Regionen/Objekte (REGISTER, UPDATE, WILL_NEED, UNREGISTER);
+- eine aktuelle State-Registry für Snapshot und spätes Subscriber-Attach;
+- verschiedene voneinander entkoppelte Producer und Consumer;
+- nur Metadaten über Bedeutung, **nicht** das Verschieben der Nutzdaten;
+- als lokaler schneller Mechanismus, ohne Apache-Kafka-Abhängigkeit.
+
+Damit wird die offene **Memory Semantics Plane** als eigenständige Ebene zum langfristigen Projektkern; der Linux-Controller ist ihre erste konkrete Consumer-/Referenzimplementierung. Bestehende Algorithmen werden nicht ersetzt, sondern erhalten zusätzliche zu validierende Information.
+
+**Keine Universalitätsannahme:** Nicht alle Consumer können denselben Hint sinnvoll umsetzen; CPU-adressierbares NUMA/CXL-RAM unterscheidet sich fundamental von NVMe-Swap, und Hypervisoren benötigen gesonderte Guest-/Host-Zuordnung.
+
+**Weiterführung:** [Memory Semantics Plane](../architecture/memory-semantics-plane.md). Die Entscheidung steht als Architekturvision; technisch noch nicht implementiert.
