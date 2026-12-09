@@ -124,3 +124,23 @@ Der bisherige P0–P3-Backlog für Linux-Tiering bleibt als **technische Grundla
 - [ ] Die **Originalausgabe** der dritten Deep Research gegebenenfalls getrennt von dieser redaktionellen Repo-Synthese als `.md` archivieren.
 
 **Reihenfolge:** Der frühere Backlog zu App-SDKs bleibt ein möglicher späterer Integrationspfad, **nicht** mehr der notwendige erste Schritt. Der externe, unveränderte-Binary-PoC hat jetzt Vorrang.
+
+
+---
+
+## Neue Querschnittsarchitektur: Memory Semantics Plane (09.12.2026)
+
+**Spezifikation:** [architecture/memory-semantics-plane.md](architecture/memory-semantics-plane.md)
+
+- [x] Hardwareunabhängige semantische Hint-Ebene von Linux-/NUMA-/CXL-/NVMe-Aktuatoren konzeptionell trennen.
+- [x] Producer/Consumer-Architektur mit lokaler Event-Stream- und State-Registry-Idee dokumentieren.
+- [ ] **Kernvertrag V0:** Region-/Scope-Identität, Prozessinstanz, Generation, TTL, Confidence, source, Klassen und Extension-Regeln konsolidieren.
+- [ ] **Transportvergleich:** simple lokale IPC vs Shared-Memory-Ring/Registry; keine Kafka-/Broker-Vorgabe.
+- [ ] **Lifecycle-Modell:** REGISTER/UPDATE/WILL_NEED/UNREGISTER, Ownership, verlorene Events, Sequenznummern, Snapshot+Delta-Ordering und Consumer-Restart.
+- [ ] **State-Registry-PoC:** Snapshot und fortlaufende Änderungen ohne Race oder veraltete Pointer; bounded memory/event budget.
+- [ ] **Multi-Producer-Konflikte:** native vs. externe Hints, gesicherte Region-Ownership; unbekannte/kritische Seiten konservativ schützen.
+- [ ] **Single-Actuator-Ownership** für V0, read-only Mehrfach-Consumer erlauben; konkurrierende Consumer als späteres Governance-Thema.
+- [ ] Minimalen semantischen Nutzen gegenüber DAMON-/PSI-Baselines **empirisch** belegen, bevor API- und Bus-Komplexität ausgebaut wird.
+- [ ] NUMA-/CXL-spezifischen zweiten Consumer nur mit geeignetem Testsystem und eindeutigem Placement-Modell angehen.
+- [ ] Hypervisor-/Guest-Host-Nutzung als getrenntes Forschungsproblem mit explizitem Adress-/Identitäts-Mapping dokumentieren.
+- [ ] Standardschnittstelle und mögliche spätere Lizenz-/Governance-Struktur unabhängig vom Linux-Controller halten.
